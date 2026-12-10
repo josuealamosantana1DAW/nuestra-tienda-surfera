@@ -17,11 +17,15 @@
             <a href="#" class="brand-logo">
                 <span class="fa-solid fa-water"></span> Sea & Surf Pro Gran Canaria
             </a>
+            <button type="button" id="menu-toggle" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-list">
+                <span class="fa-solid fa-bars"></span>
+            </button>
             <nav class="navigation-menu">
-                <ul class="nav-list">
+                <ul id="nav-list" class="nav-list">
                     <li><a href="#hero-section"><span class="fa-solid fa-house"></span> Inicio</a></li>
                     <li><a href="#features-section"><span class="fa-solid fa-star"></span> Servicios</a></li>
                     <li><a href="#gallery-section"><span class="fa-solid fa-images"></span> Material</a></li>
+                    <li><a href="#crud-section"><span class="fa-solid fa-pen-to-square"></span> Gestión</a></li>
                     <li><a href="#schedule-section"><span class="fa-solid fa-calendar-days"></span> Calendario</a></li>
                     <li><a href="#routes-section"><span class="fa-solid fa-map-location-dot"></span> Spots Pro</a></li>
                     <li><a href="#main-footer"><span class="fa-solid fa-envelope"></span> Contacto</a></li>
@@ -171,7 +175,79 @@
             </div>
         </section>
 
-        <!-- SECTION 4: TRAINING SCHEDULE -->
+        <!-- SECTION 4: PRODUCT MANAGEMENT (CRUD) -->
+        <section id="crud-section" class="crud-layout">
+            <h2 class="section-title">Gestión de Productos de la Tienda</h2>
+            <div class="crud-container">
+                <!-- Product form: create and update -->
+                <article class="crud-form-box">
+                    <h3 id="form-title">Añadir producto</h3>
+                    <form id="product-form" class="product-form" novalidate>
+                        <div class="form-field">
+                            <label for="product-name">Nombre del producto</label>
+                            <input type="text" id="product-name" name="product-name" placeholder="Ej.: Tabla Longboard 9'">
+                            <span class="field-error" id="product-name-error"></span>
+                        </div>
+                        <div class="form-field">
+                            <label for="product-category">Categoría</label>
+                            <select id="product-category" name="product-category">
+                                <option value="">Elige una categoría</option>
+                                <option value="Tablas">Tablas</option>
+                                <option value="Neoprenos">Neoprenos</option>
+                                <option value="Accesorios">Accesorios</option>
+                                <option value="Ropa">Ropa</option>
+                            </select>
+                            <span class="field-error" id="product-category-error"></span>
+                        </div>
+                        <div class="form-field">
+                            <label for="product-price">Precio (€)</label>
+                            <input type="number" id="product-price" name="product-price" min="0.01" step="0.01" placeholder="Ej.: 45.00">
+                            <span class="field-error" id="product-price-error"></span>
+                        </div>
+                        <div class="form-field">
+                            <label for="product-stock">Unidades en stock</label>
+                            <input type="number" id="product-stock" name="product-stock" min="0" step="1" placeholder="Ej.: 10">
+                            <span class="field-error" id="product-stock-error"></span>
+                        </div>
+                        <div class="form-buttons">
+                            <button type="submit" id="save-button" class="save-button">
+                                <span class="fa-solid fa-floppy-disk"></span> Guardar
+                            </button>
+                            <button type="button" id="cancel-button" class="cancel-button">
+                                <span class="fa-solid fa-xmark"></span> Cancelar
+                            </button>
+                        </div>
+                        <p id="form-message" class="form-message"></p>
+                    </form>
+                </article>
+                <!-- Product list: read, update and delete -->
+                <article class="crud-list-box">
+                    <h3>Listado de productos</h3>
+                    <div class="table-container">
+                        <table class="product-table">
+                            <thead>
+                                <tr>
+                                    <th>Producto</th>
+                                    <th>Categoría</th>
+                                    <th>Precio</th>
+                                    <th>Stock</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="product-table-body">
+                            </tbody>
+                        </table>
+                    </div>
+                    <p id="empty-message" class="empty-message">No hay productos guardados.</p>
+                    <details class="json-details">
+                        <summary>Ver los datos guardados en formato JSON</summary>
+                        <pre id="json-output" class="json-output"></pre>
+                    </details>
+                </article>
+            </div>
+        </section>
+
+        <!-- SECTION 5: TRAINING SCHEDULE -->
         <section id="schedule-section" class="schedule-layout">
             <h2 class="section-title">Calendario de Entrenamientos y Niveles</h2>
             <div class="table-container">
@@ -208,7 +284,7 @@
             </div>
         </section>
 
-        <!-- SECTION 5: SURF SPOTS ROUTE -->
+        <!-- SECTION 6: SURF SPOTS ROUTE -->
         <section id="routes-section" class="routes-layout">
             <h2 class="section-title">Ruta de los Grandes Spots de Gran Canaria</h2>
             <div class="routes-container">
@@ -248,5 +324,8 @@
             <p>&copy; 2026 Sea & Surf Center. Todos los derechos reservados.</p>
         </div>
     </footer>
+
+    <!-- Main JavaScript file -->
+    <script src="js/main.js"></script>
 </body>
 </html>
