@@ -65,6 +65,24 @@ header.main-header {
     color: #00b4d8;
 }
 
+/* Hamburger button (only visible on mobile) */
+.menu-toggle {
+    display: none;
+    background-color: transparent;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+    border-radius: 5px;
+    font-size: 1.4rem;
+    padding: 0.3rem 0.7rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.menu-toggle:hover {
+    background-color: #ffffff;
+    color: #1d2d44;
+}
+
 /* Common section title */
 .section-title {
     text-align: center;
@@ -221,7 +239,185 @@ section.gallery-layout {
     color: #0077b6;
 }
 
-/* Section 4: training schedule */
+/* Section 4: product management (CRUD) */
+section.crud-layout {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin: 2rem;
+}
+
+.crud-container {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.crud-form-box,
+.crud-list-box {
+    background-color: #ffffff;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.crud-form-box {
+    width: calc((100% - 20px) / 3);
+}
+
+.crud-list-box {
+    width: calc((100% - 20px) * 2 / 3);
+}
+
+.crud-form-box h3,
+.crud-list-box h3 {
+    color: #1d2d44;
+    margin-bottom: 1rem;
+}
+
+.product-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.form-field label {
+    font-weight: bold;
+    color: #1d2d44;
+}
+
+.form-field input,
+.form-field select {
+    padding: 0.6rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+.form-field input:focus,
+.form-field select:focus {
+    outline: 2px solid #00b4d8;
+}
+
+.field-error {
+    color: #d62828;
+    font-size: 0.85rem;
+}
+
+.form-buttons {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.save-button,
+.cancel-button,
+.edit-button,
+.delete-button {
+    border: none;
+    border-radius: 5px;
+    padding: 0.6rem 1rem;
+    color: #ffffff;
+    font-weight: bold;
+    cursor: pointer;
+    transition: opacity 0.3s ease, transform 0.2s ease;
+}
+
+.save-button {
+    background-color: #0077b6;
+}
+
+.cancel-button {
+    background-color: #64748b;
+}
+
+.edit-button {
+    background-color: #f4a261;
+}
+
+.delete-button {
+    background-color: #d62828;
+}
+
+.save-button:hover,
+.cancel-button:hover,
+.edit-button:hover,
+.delete-button:hover {
+    opacity: 0.85;
+    transform: scale(1.05);
+}
+
+.form-message {
+    color: #0077b6;
+    font-weight: bold;
+}
+
+.product-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.product-table th,
+.product-table td {
+    padding: 0.8rem;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.product-table th {
+    background-color: #1d2d44;
+    color: #ffffff;
+}
+
+.product-table tbody tr:hover {
+    background-color: #e0f4fa;
+}
+
+.action-buttons {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.empty-message {
+    display: none;
+    margin-top: 1rem;
+}
+
+.json-details {
+    margin-top: 1.5rem;
+}
+
+.json-details summary {
+    cursor: pointer;
+    color: #0077b6;
+    font-weight: bold;
+}
+
+.json-output {
+    margin-top: 1rem;
+    padding: 1rem;
+    background-color: #1d2d44;
+    color: #f0ead2;
+    border-radius: 5px;
+    overflow-x: auto;
+    font-family: Consolas, monospace;
+    font-size: 0.85rem;
+}
+
+/* Section 5: training schedule */
 section.schedule-layout {
     min-height: 100vh;
     display: flex;
@@ -263,7 +459,7 @@ section.schedule-layout {
     background-color: #e0f4fa;
 }
 
-/* Section 5: surf spots route */
+/* Section 6: surf spots route */
 section.routes-layout {
     min-height: 100vh;
     display: flex;
@@ -376,6 +572,11 @@ footer.main-footer {
         width: 100%;
     }
 
+    .crud-form-box,
+    .crud-list-box {
+        width: 100%;
+    }
+
     .footer-block {
         width: calc((100% - 20px) / 2);
     }
@@ -388,10 +589,33 @@ footer.main-footer {
 
 @media screen and (max-width: 768px) {
 
+    .header-container {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 1rem;
+    }
+
+    .brand-logo {
+        font-size: 1.1rem;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .navigation-menu {
+        width: 100%;
+    }
+
     .nav-list {
+        display: none;
         flex-direction: column;
         align-items: center;
         gap: 10px;
+    }
+
+    .nav-list.nav-open {
+        display: flex;
     }
 
     .section-title {
@@ -419,6 +643,28 @@ footer.main-footer {
     .schedule-table th,
     .schedule-table td {
         padding: 0.6rem;
+    }
+
+    .crud-form-box,
+    .crud-list-box {
+        padding: 1rem;
+    }
+
+    .form-buttons button {
+        width: 100%;
+    }
+
+    .product-table {
+        font-size: 0.85rem;
+    }
+
+    .product-table th,
+    .product-table td {
+        padding: 0.5rem;
+    }
+
+    .action-buttons {
+        flex-direction: column;
     }
 
     .routes-main-content {
