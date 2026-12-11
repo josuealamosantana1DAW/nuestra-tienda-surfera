@@ -82,9 +82,9 @@ nuestra-tienda-surfera/
 
 
 
-# EXAMEN TIPO 1
+//EXAMEN TIPO 1
 
-## EJERCICIO 1 — Círculo que cambia de color con botones
+// EJERCICIO 1 — Círculo que cambia de color con botones
 
 Al pulsar cada botón, cambia el color del círculo y aparece un mensaje en consola.
 ### html
